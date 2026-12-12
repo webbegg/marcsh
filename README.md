@@ -15,7 +15,7 @@ before it edits a file or runs a command.
 ![status: pre-1.0](https://img.shields.io/badge/status-pre--1.0-yellow)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img alt="marcsh's start screen: the prompt, with the user, model, engine and branch below it" src="docs/images/marcsh-home.png" width="400">&nbsp;<img alt="The command palette (ctrl+p) listing /new, /agents, /models, /login, /trust, /engine and /permissions" src="docs/images/marcsh-palette.png" width="400">
+<img alt="marcsh's start screen: the prompt, with the agent, model, engine and branch below it" src="docs/images/marcsh-home.png" width="400">&nbsp;<img alt="The command palette (ctrl+p) listing /new, /agents, /models, /login, /logout, /trust, /engine and /permissions" src="docs/images/marcsh-palette.png" width="400">
 
 </div>
 
@@ -47,10 +47,16 @@ before it edits a file or runs a command.
 - **Work that keeps going (pi).** Steer a running reply or queue the next message while you
   type. The agent can leave commands and subagents running in the background (`/ps`,
   `/subagents`), and their results come back to it when they finish.
+- **A start screen for the daily work.** marcsh opens on a menu of **New feature**, **Fix a
+  bug**, **Work on a ticket** and **Review a PR**. Each runs a loaded command of that kind (a
+  pack's `/feature`, for example) or opens the prompt with a starter text. Your own slash
+  commands are Markdown files in `~/.marcsh/commands` or a project's `.marcsh/commands`.
+- **Files in the message.** `@` completes a project path, and a pasted or dropped image or PDF
+  goes with the next message.
 - **A project's own files stay off until you trust them.** A project's `.pi/` files, its
   `.marcsh/commands` and its git filter drivers are not used until you review them with `/trust`.
 - **Scriptable.** `marcsh run` sends one message without the interface and prints the reply as
-  text or JSON Lines; `marcsh session`, `models`, `mcp` and `stats` do one job and exit.
+  text or JSON Lines; `marcsh session`, `models`, `mcp`, `stats` and `upgrade` do one job and exit.
 
 ## Quick start
 
@@ -123,17 +129,17 @@ curl -fsSL https://raw.githubusercontent.com/webbegg/marcsh/main/install.sh | ba
 - `--uninstall` removes marcsh's app and the `marcsh` command. Your sessions, agents and packs in
   `~/.marcsh` stay.
 
-To update, run the same command again. The previous version is kept, so a failed update leaves
+To update, run `marcsh upgrade` or the same command again. The previous version is kept, so a failed update leaves
 the version you had working.
 
 To install a specific version, set `MARCSH_VERSION` and fetch the script from the same tag:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/webbegg/marcsh/v0.1.0/install.sh | MARCSH_VERSION=0.1.0 bash
+curl -fsSL https://raw.githubusercontent.com/webbegg/marcsh/v0.10.0/install.sh | MARCSH_VERSION=0.10.0 bash
 ```
 
 Check which version you have with `marcsh --version`. To roll back, run the installer again with
-the previous version, as shown above.
+the previous version, as shown above. Versions before 0.9.0 install on macOS only.
 
 ### From source
 
