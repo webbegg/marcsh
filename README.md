@@ -15,6 +15,8 @@ before it edits a file or runs a command.
 ![status: pre-1.0](https://img.shields.io/badge/status-pre--1.0-yellow)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+<img alt="marcsh's start screen: the prompt, with the user, model, engine and branch below it" src="docs/images/marcsh-home.png" width="400">&nbsp;<img alt="The command palette (ctrl+p) listing /new, /agents, /models, /login, /trust, /engine and /permissions" src="docs/images/marcsh-palette.png" width="400">
+
 </div>
 
 > [!NOTE]
