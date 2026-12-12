@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in marcsh doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: |
+        The smallest steps that show it, starting from `marcsh` in a folder. Copy any message
+        exactly as marcsh printed it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `marcsh --version`, or `git rev-parse --short HEAD` if you run it from source.
+      placeholder: marcsh 0.10.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - The one-line installer
+        - From source
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      options:
+        - pi
+        - Claude (Agent SDK)
+        - Both
+        - Not related to an engine
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model
+      description: As `provider/model-id` on pi, or `opus`, `sonnet` or `haiku` on Claude.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and terminal
+      description: Your OS, Bun version (`bun --version`), terminal, and tmux if you use it.
+      placeholder: macOS 15.2, Apple M2, Bun 1.4.4, Ghostty
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: Remove API keys, tokens and anything else private first.
+      render: shell
